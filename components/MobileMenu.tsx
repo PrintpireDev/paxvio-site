@@ -57,6 +57,13 @@ export function MobileMenu() {
             Brand
           </a>
           <a
+            href="/builds"
+            onClick={() => setOpen(false)}
+            className="text-pearl text-sm tracking-wide hover:text-gold transition-colors py-2"
+          >
+            Builds
+          </a>
+          <a
             href="/#contact"
             onClick={() => setOpen(false)}
             className="mt-2 px-5 py-2.5 text-sm font-medium text-navy bg-gold rounded-lg text-center hover:bg-light-gold transition-colors"

@@ -109,6 +109,12 @@ export default function RootLayout({
               Brand
             </a>
             <a
+              href="/builds"
+              className="text-silver text-sm tracking-wide hover:text-gold transition-colors duration-300"
+            >
+              Builds
+            </a>
+            <a
               href="/#contact"
               className="ml-4 px-5 py-2 text-sm font-medium text-navy bg-gold rounded-lg hover:bg-light-gold transition-colors duration-300"
             >
@@ -167,6 +173,11 @@ export default function RootLayout({
                     <li>
                       <a href="/brand" className="text-silver text-sm hover:text-gold transition-colors">
                         Brand
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/builds" className="text-silver text-sm hover:text-gold transition-colors">
+                        Builds
                       </a>
                     </li>
                     <li>
