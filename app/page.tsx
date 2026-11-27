@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { PaxvioMark } from "@/components/PaxvioLogo";
 import {
   Card,
   CardHeader,
@@ -40,39 +41,9 @@ const fadeInUp = {
   },
 };
 
-/* ---- V Mark ---- */
-function VMark({
-  size = 120,
-  className = "",
-}: {
-  size?: number;
-  className?: string;
-}) {
-  const h = (size * 100) / 80;
-  return (
-    <svg
-      width={size}
-      height={h}
-      viewBox="0 0 80 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#E8D5A0" />
-          <stop offset="100%" stopColor="#C9A84C" />
-        </linearGradient>
-      </defs>
-      <polygon points="2,0 28,0 44,100 36,100" fill="url(#goldGrad)" />
-      <polygon
-        points="52,0 78,0 44,100 36,100"
-        fill="url(#goldGrad)"
-        opacity="0.35"
-      />
-    </svg>
-  );
+/* ---- V Mark: the final logo mark (components/PaxvioLogo.tsx). size = width in px ---- */
+function VMark({ size = 120, className = "" }: { size?: number; className?: string }) {
+  return <PaxvioMark size={size} className={className} />;
 }
 
 /* ---- Data ---- */
@@ -194,25 +165,19 @@ export default function Home() {
           />
         </div>
 
-        {/* V Mark with glow */}
+        {/* V Mark (no glow or shadow: brand kit page 06) */}
         <motion.div
           className="relative"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="absolute inset-0 blur-[60px] opacity-25 scale-150">
-            <VMark size={140} />
-          </div>
-          <VMark
-            size={140}
-            className="relative z-10 drop-shadow-[0_0_80px_rgba(201,168,76,0.2)]"
-          />
+          <VMark size={140} />
         </motion.div>
 
         {/* Wordmark */}
         <motion.h1
-          className="mt-10 text-5xl md:text-6xl font-medium tracking-[0.14em] text-pearl"
+          className="mt-10 text-5xl md:text-6xl font-black tracking-normal text-pearl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}

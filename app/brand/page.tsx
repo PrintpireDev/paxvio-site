@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PaxvioMark, PaxvioLogo, type LogoTone } from "@/components/PaxvioLogo";
 import { motion } from "framer-motion";
 import {
   Card,
@@ -57,30 +58,17 @@ function CopyHex({ hex, className = "" }: { hex: string; className?: string }) {
   );
 }
 
-/* ---- V Mark Component ---- */
+/* ---- V Mark Component: the final logo mark (components/PaxvioLogo.tsx). size = width in px ---- */
 function VMark({
   size = 40,
   className = "",
-  fill = "#C9A84C",
+  tone = "onDark",
 }: {
   size?: number;
   className?: string;
-  fill?: string;
+  tone?: LogoTone;
 }) {
-  const h = (size * 100) / 80;
-  return (
-    <svg
-      width={size}
-      height={h}
-      viewBox="0 0 80 100"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <polygon points="2,0 28,0 44,100 36,100" fill={fill} />
-      <polygon points="52,0 78,0 44,100 36,100" fill={fill} opacity="0.35" />
-    </svg>
-  );
+  return <PaxvioMark size={size} tone={tone} className={className} />;
 }
 
 /* ---- Color Data ---- */
@@ -378,7 +366,8 @@ export default function BrandPage() {
                   {[
                     { weight: "Bold", value: "700", use: "Headlines" },
                     { weight: "Semibold", value: "600", use: "Subheads" },
-                    { weight: "Medium", value: "500", use: "Wordmark, CTAs" },
+                    { weight: "Black", value: "900", use: "Wordmark" },
+                    { weight: "Medium", value: "500", use: "CTAs" },
                     { weight: "Regular", value: "400", use: "Body text" },
                   ].map((w) => (
                     <div
@@ -404,23 +393,21 @@ export default function BrandPage() {
               <CardHeader>
                 <CardTitle className="text-pearl">Wordmark Spec</CardTitle>
                 <CardDescription className="text-silver">
-                  The &ldquo;paxvio&rdquo; wordmark uses Satoshi Medium, all lowercase, with specific tracking
+                  The &ldquo;paxvio&rdquo; wordmark is Satoshi Black, all lowercase, drawn as outlines in the logo files
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="bg-navy/50 rounded-lg p-6 flex items-center justify-center">
-                  <span className="text-3xl font-medium tracking-[0.14em] text-pearl">
-                    paxvio
-                  </span>
+                  <PaxvioLogo height={48} title="Paxvio logo" />
                 </div>
                 <div className="grid grid-cols-3 gap-4 mt-4">
                   <div>
                     <p className="text-gold text-xs font-semibold">Weight</p>
-                    <p className="text-pearl text-sm mt-0.5">Medium (500)</p>
+                    <p className="text-pearl text-sm mt-0.5">Black (900)</p>
                   </div>
                   <div>
                     <p className="text-gold text-xs font-semibold">Tracking</p>
-                    <p className="text-pearl text-sm mt-0.5">+10 to +20</p>
+                    <p className="text-pearl text-sm mt-0.5">As drawn</p>
                   </div>
                   <div>
                     <p className="text-gold text-xs font-semibold">Case</p>
@@ -457,7 +444,7 @@ export default function BrandPage() {
             <Card decorations className="flex flex-col items-center justify-center py-10">
               <CardContent className="flex flex-col items-center">
                 <div className="bg-off-white rounded-lg p-6 flex items-center justify-center mb-3">
-                  <VMark size={48} fill="#0A1628" />
+                  <VMark size={48} tone="onLight" />
                 </div>
                 <p className="text-pearl text-xs font-semibold">Light Mode</p>
                 <p className="text-silver text-[10px]">Light backgrounds</p>
@@ -467,10 +454,12 @@ export default function BrandPage() {
             {/* Icon Only */}
             <Card decorations className="flex flex-col items-center justify-center py-10">
               <CardContent className="flex flex-col items-center">
-                <div className="bg-navy rounded-lg p-6 flex items-center justify-center mb-3">
-                  <VMark size={48} />
+                <div className="bg-deep-space rounded-lg p-6 flex items-center justify-center mb-3">
+                  <span className="flex items-center justify-center w-[60px] h-[60px] rounded-[14px] bg-navy ring-1 ring-white/10">
+                    <VMark size={36} />
+                  </span>
                 </div>
-                <p className="text-pearl text-xs font-semibold">Icon Only</p>
+                <p className="text-pearl text-xs font-semibold">App Icon</p>
                 <p className="text-silver text-[10px]">Favicons, avatars</p>
               </CardContent>
             </Card>
@@ -479,7 +468,7 @@ export default function BrandPage() {
             <Card decorations className="flex flex-col items-center justify-center py-10">
               <CardContent className="flex flex-col items-center">
                 <div className="bg-pearl rounded-lg p-6 flex items-center justify-center mb-3">
-                  <VMark size={48} fill="#0A1628" />
+                  <VMark size={48} tone="navy" />
                 </div>
                 <p className="text-pearl text-xs font-semibold">Monochrome</p>
                 <p className="text-silver text-[10px]">Print, merch</p>
@@ -493,9 +482,9 @@ export default function BrandPage() {
               <CardHeader>
                 <CardTitle className="text-pearl">The Mark</CardTitle>
                 <CardDescription className="text-silver">
-                  The V mark is composed of two converging blades. The left blade is
-                  full-opacity gold; the right blade is 35% opacity — representing the
-                  visible and the structural, the product and the infrastructure.
+                  A gold chevron and a slim blade. The chevron is the start; the blade is the path forward,
+                  longer and sharper than where it began. Together they make a V for Paxvio and a check mark
+                  for its promise: Built to trust.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -503,19 +492,19 @@ export default function BrandPage() {
                   <div>
                     <p className="text-gold text-xs font-semibold mb-1">Concept</p>
                     <p className="text-silver text-sm leading-relaxed">
-                      Convergence point — all divisions meeting at a single apex
+                      Pax means peace and vio comes from via, the way: the trusted path forward
                     </p>
                   </div>
                   <div>
                     <p className="text-gold text-xs font-semibold mb-1">Construction</p>
                     <p className="text-silver text-sm leading-relaxed">
-                      Two trapezoids, viewBox 80&times;100, meeting at point (40, 100)
+                      A notched gold chevron and a slim blade, split by an even gap. The name is Satoshi Black, drawn as outlines
                     </p>
                   </div>
                   <div>
                     <p className="text-gold text-xs font-semibold mb-1">Clear Space</p>
                     <p className="text-silver text-sm leading-relaxed">
-                      Minimum padding equal to 25% of mark height on all sides
+                      Keep one gold-chevron height of empty space on every side
                     </p>
                   </div>
                 </div>
@@ -539,11 +528,8 @@ export default function BrandPage() {
               Front
             </p>
             <div className="bg-navy rounded-xl border border-gold/10 p-8 aspect-[1.75/1] flex flex-col justify-between shadow-2xl">
-              <div className="flex items-center gap-2.5">
-                <VMark size={20} />
-                <span className="text-pearl text-xs font-medium tracking-[0.1em]">
-                  paxvio
-                </span>
+              <div className="flex items-center">
+                <PaxvioLogo height={20} title="Paxvio" />
               </div>
               <div>
                 <p className="text-pearl text-sm font-semibold">First Last</p>

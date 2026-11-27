@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MobileMenu } from "@/components/MobileMenu";
+import { PaxvioLogo } from "@/components/PaxvioLogo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -40,7 +41,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
         <link
-          href="https://api.fontshare.com/v2/css?f=satoshi@400,500,600,700&display=swap"
+          href="https://api.fontshare.com/v2/css?f=satoshi@400,500,600,700,900&display=swap"
           rel="stylesheet"
         />
         <script
@@ -65,29 +66,8 @@ export default function RootLayout({
 
         {/* Navigation */}
         <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 bg-deep-space/80 backdrop-blur-md border-b border-white/[0.04]">
-          <a href="/" aria-label="Paxvio home" className="flex items-center gap-3 group">
-            <svg
-              width="28"
-              height="32"
-              viewBox="0 0 80 100"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="transition-transform duration-300 group-hover:scale-110"
-              aria-hidden="true"
-            >
-              <polygon
-                points="2,0 28,0 44,100 36,100"
-                fill="#C9A84C"
-              />
-              <polygon
-                points="52,0 78,0 44,100 36,100"
-                fill="#C9A84C"
-                opacity="0.35"
-              />
-            </svg>
-            <span className="text-pearl font-medium tracking-[0.08em] text-sm">
-              paxvio
-            </span>
+          <a href="/" aria-label="Paxvio home" className="flex items-center group">
+            <PaxvioLogo height={26} className="transition-transform duration-300 group-hover:scale-105" />
           </a>
           <div className="hidden md:flex items-center gap-8">
             <a
@@ -131,27 +111,8 @@ export default function RootLayout({
           <div className="max-w-6xl mx-auto px-6 md:px-12 py-16">
             <div className="flex flex-col md:flex-row justify-between items-start gap-12">
               <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <svg
-                    width="24"
-                    height="28"
-                    viewBox="0 0 80 100"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <polygon
-                      points="2,0 28,0 44,100 36,100"
-                      fill="#C9A84C"
-                    />
-                    <polygon
-                      points="52,0 78,0 44,100 36,100"
-                      fill="#C9A84C"
-                      opacity="0.35"
-                    />
-                  </svg>
-                  <span className="text-pearl font-medium tracking-[0.08em] text-sm">
-                    paxvio
-                  </span>
+                <div className="flex items-center mb-4">
+                  <PaxvioLogo height={24} title="Paxvio" />
                 </div>
                 <p className="text-silver text-sm max-w-xs leading-relaxed">
                   The technology behind custom products. Design tools, AI, and
