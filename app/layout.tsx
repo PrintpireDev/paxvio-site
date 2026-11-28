@@ -1,7 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import "./globals.css";
+
+/** Colors the phone browser bar (the strip by the clock) to match the solid header. */
+export const viewport: Viewport = {
+  themeColor: "#060D18",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://paxvio.com"),

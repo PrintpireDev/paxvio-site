@@ -106,12 +106,22 @@ const WORK = [
   },
 ] as const;
 
-export function WorkShowcase({ onDark = false, className = "" }: { onDark?: boolean; className?: string }) {
+/** `priority` preloads the first screenshot: pass it where the showcase is the first thing on screen (/websites). */
+export function WorkShowcase({
+  onDark = false,
+  className = "",
+  priority = false,
+}: {
+  onDark?: boolean;
+  className?: string;
+  priority?: boolean;
+}) {
   return (
     <div className={`grid gap-8 md:grid-cols-2 ${className}`}>
-      {WORK.map((site) => (
+      {WORK.map((site, i) => (
         <figure key={site.name} className="min-w-0">
           <BrowserFrame
+            priority={priority && i === 0}
             src={site.src}
             alt={site.alt}
             width={site.width}

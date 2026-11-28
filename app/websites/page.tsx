@@ -84,7 +84,7 @@ export default function WebsitesPage() {
           <h2 id="work-h" className="sr-only">
             Sites we built
           </h2>
-          <WorkShowcase onDark />
+          <WorkShowcase onDark priority />
         </div>
       </PageHero>
 
