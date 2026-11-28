@@ -17,7 +17,7 @@ export function SiteFooter() {
         <div className="flex flex-col md:flex-row justify-between items-start gap-12">
           <div className="max-w-xs">
             <PaxvioLogo height={26} title="Paxvio" />
-            <p className="mt-4 text-[15px] leading-relaxed">Software that runs real businesses.</p>
+            <p className="mt-4 text-[15px] leading-relaxed">Software and websites, starting with the DTF builder.</p>
           </div>
           <div className="grid grid-cols-2 gap-x-16 gap-y-10 sm:flex sm:flex-wrap">
             <div>

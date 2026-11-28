@@ -29,6 +29,9 @@ export const BTN_GOLD =
   "inline-flex min-h-12 items-center justify-center rounded-xl text-center bg-gold px-6 py-3.5 text-base font-bold text-navy transition-colors hover:bg-light-gold";
 export const BTN_GHOST_DARK =
   "inline-flex min-h-12 items-center justify-center rounded-xl text-center border border-[#3A4A63] px-6 py-3.5 text-base font-semibold text-pearl transition-colors hover:border-gold hover:text-white";
+/** The quieter, outlined button on a light background (the transitional ask beside the gold one). */
+export const BTN_GHOST_LIGHT =
+  "inline-flex min-h-12 items-center justify-center rounded-xl text-center border border-[#C9C4B8] bg-white px-6 py-3.5 text-base font-semibold text-navy transition-colors hover:border-navy";
 export const BTN_NAVY =
   "inline-flex min-h-12 items-center justify-center rounded-xl text-center bg-navy px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-navy-80";
 /** Bold text link with an underline on hover, for "See more" style links. */

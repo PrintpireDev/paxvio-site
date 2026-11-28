@@ -10,12 +10,12 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://paxvio.com"),
-  title: "Paxvio | Software that runs real businesses",
-  description: "We build software that runs real businesses, starting with the DTF builder for print shops, and we design and build websites for businesses of any kind. We run our own on it first.",
+  title: "Paxvio | Software and websites, starting with the DTF builder",
+  description: "Paxvio makes software and websites. First up: the DTF builder, a gang sheet builder that runs on a DTF shop's own website.",
   authors: [{ name: "Paxvio" }],
   openGraph: {
-    title: "Paxvio | Software that runs real businesses",
-    description: "We build software that runs real businesses, starting with the DTF builder for print shops, and we design and build websites for businesses of any kind. We run our own on it first.",
+    title: "Paxvio | Software and websites, starting with the DTF builder",
+    description: "Paxvio makes software and websites. First up: the DTF builder, a gang sheet builder that runs on a DTF shop's own website.",
     url: "https://paxvio.com",
     siteName: "Paxvio",
     type: "website",
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Paxvio | Software that runs real businesses",
-    description: "We build software that runs real businesses, starting with the DTF builder for print shops, and we design and build websites for businesses of any kind. We run our own on it first.",
+    title: "Paxvio | Software and websites, starting with the DTF builder",
+    description: "Paxvio makes software and websites. First up: the DTF builder, a gang sheet builder that runs on a DTF shop's own website.",
   },
   robots: {
     index: true,
@@ -54,7 +54,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "Paxvio",
               url: "https://paxvio.com",
-              description: "We build software that runs real businesses, starting with the DTF builder for print shops, and we design and build websites for businesses of any kind. We run our own on it first.",
+              description: "Paxvio makes software and websites. First up: the DTF builder, a gang sheet builder that runs on a DTF shop's own website.",
             }),
           }}
         />

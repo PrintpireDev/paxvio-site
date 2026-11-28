@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { OFFERS } from "@/lib/products";
 import { pageMetadata } from "@/lib/metadata";
-import { EMAIL, MAILTO, SIGNUP_URL } from "@/components/nav-links";
-import { BrowserFrame, CheckList, Eyebrow, ExternalIcon, Pill, SmartLink } from "@/components/site/ui";
-import { ClosingCta, WorkShowcase } from "@/components/site/sections";
+import { EMAIL, FOUNDING_LABEL, FOUNDING_MAILTO, PRINTPIRE_DTF_URL } from "@/components/nav-links";
+import { BrowserFrame, CheckList, Eyebrow } from "@/components/site/ui";
+import { ClosingCta } from "@/components/site/sections";
 import {
   BTN_GHOST_DARK,
+  BTN_GHOST_LIGHT,
   BTN_GOLD,
   CARD,
   H2,
@@ -17,88 +17,122 @@ import {
 } from "@/components/site/styles";
 
 /**
- * paxvio.com home page: the front door (multi-page redesign, PAX-99, 2026-11-27).
- * Its job: say what Paxvio is in ten seconds, prove it is real, and send each visitor to their page.
- * The detail lives on /products/dtf-builder, /websites and /products/shop-system.
+ * paxvio.com home page: ONE buyer (DTF transfer shops), ONE product (the DTF builder), ONE money button
+ * ("Become a founding shop"). Berlin's "yes", 2026-11-28. The BrandScript, the wireframe and the test log are in
+ * Paxvio-inc/brand/STORYBRAND-DTF-BUILDER.md. Read it before changing a word here.
  *
- * Every claim on this site was checked on 2026-11-27 against:
- *   - builder.paxvio.com/pricing (live): Free / Growth $129 / Pro $249 / Enterprise $699 per 30 days,
- *     paid plans "Email us and we set it up with you", billed every 30 days to a card.
- *   - paxvio-builder origin/main 1de323f9 (features). NOT claimed because not true yet:
- *     fixing sideways phone photos (PAX-11 open), "three background removers" (PAX-76 in progress).
- *   - Website packages: owner-approved 2026-11-27 (founder-os brain/research-websites-2026-11/08-pricing-rules.md,
- *     printpire-store src/lib/websites/pricing-config.ts).
- * Copy rules: no em dashes in UI strings; Paxvio is described as software (not print-only, not AI-only).
- * Not claimed (not verified): that The 8th Corner runs on Paxvio, or "Paxvio companies" (Paxvio Inc. is not
- * incorporated yet). No customer counts, logos or testimonials: there are no outside customers yet.
- * Contact: hello@paxvio.com has no mailbox yet (PAX-107). Berlin will set up email before launch.
+ * Why: the two-lane version ("Less back and forth. More business.", websites + tools for any business) failed
+ * an outsider's 5-second test. The StoryBrand rule is one want, one villain, one controlling idea, one direct button
+ * per page; other offers live on their own pages (/websites, /products/*) and in the header menu.
  *
- * Kept ids: #products, #about, #contact, and #dtf / #websites on the teasers so old links still land.
+ * Controlling idea, word for word the /products/dtf-builder title so the two pages repeat each other:
+ *   "Your customers build the gang sheet. You print it."
+ * Page order is the book's wireframe: header > stakes > value > guide > plan > the offer (explanation) >
+ * try it (lead generator) > junk drawer (other offers, about) > closing (controlling idea + button).
+ *
+ * Facts used, all checked 2026-11-28:
+ *   - Founding offer: founder-os/brain/DECISIONS.md 2026-11-28 (first 10 shops, Growth $129 per 30 days, free
+ *     setup, billing starts at the first real order, the title, a direct line).
+ *   - builder.paxvio.com/pricing (live): Growth $129 / 30 days, 1,800 sq ft included, then 2% per order.
+ *   - printpire.com/custom-dtf runs the builder (hero screenshot taken 2026-11-28; live since June 2026).
+ *   - Store support: Medusa stores today (how printpire.com runs); the Shopify app is in testing (PAX-69).
+ *   - 300 DPI file at the exact sheet size, picture checks, background removal, Auto Build: the DTF page,
+ *     checked against paxvio-builder origin/main 2026-11-27.
+ * Promise wording (price lock, cancel anytime) approved by the founder 2026-11-28: changing it changes a commitment.
+ * Copy rules: no em dashes; no "DC"/"DMV"; no customer counts, logos or testimonials (no outside shops yet).
+ *
+ * Old anchors kept so links land: #products, #dtf, #websites, #about, #contact.
  */
 
 export const metadata = pageMetadata({
-  // The home page keeps the brand-first title the layout already used.
-  title: "Paxvio | Software that runs real businesses",
+  title: "Paxvio | Your customers build the gang sheet. You print it.",
   description:
-    "We build software that runs real businesses, starting with the DTF builder for print shops, and we design and build websites for businesses of any kind. We run our own on it first.",
+    "A gang sheet builder on your own website for DTF transfer shops. Customers upload their art, lay it out and pay, and you get a 300 DPI print file. 10 founding shops get it set up for them, free.",
   path: "/",
 });
 
-/* Typed by hand from the builder's git history, newest first. It has gaps (nothing listed between Oct 21 and
- * Nov 15), so the copy around it must not promise a pace like "every week" (Fable review, 2026-11-27). */
-const SHIPPED: [string, string][] = [
-  ["Nov 24", "A clearer pricing page: pay per order, or a monthly price with square feet included"],
-  ["Nov 23", "Text and neck tags join Auto Build"],
-  ["Nov 19", "Arched text for names and team lettering"],
-  ["Nov 18", "The full builder on a phone"],
-  ["Nov 16", "Customer edits after ordering, print settings and print-file versions"],
-  ["Nov 15", "Store designs customers can browse, with See it on"],
-  ["Oct 21", "Rebuilt editor with picture checks and eight editing tools"],
+/* STAKES: the cost of the file back and forth. A pinch, not a pound. */
+const STAKES = [
+  "Files arrive by text and email, too small or with a background, and you fix them yourself.",
+  "Every order means back and forth about size, layout and price.",
+  "Customers who want to order tonight buy where they can.",
+];
+
+/* VALUE: three benefits, one line each. */
+const VALUE: [string, string][] = [
+  ["Orders arrive ready to print", "Every order comes with a 300 DPI file at the exact sheet size."],
+  [
+    "The builder fixes the art",
+    "It checks every picture, warns before one prints soft, removes backgrounds and lays out the sheet.",
+  ],
+  ["Customers order any hour", "On your website, under your name, with the price updating as they build."],
+];
+
+/* PLAN: "the founding setup". Step 3 is the success. */
+const PLAN: [string, string][] = [
+  ["Email us about your shop", "Your website, your sheet sizes and what your store runs on."],
+  ["We set it up, free", "Your sizes, your prices, your brand. You pay nothing until it takes its first real order."],
+  ["Customers build. You print.", "Orders arrive with the print file ready to go."],
+];
+
+/* THE OFFER (founder-os/brain/DECISIONS.md 2026-11-28). */
+const OFFER = [
+  "We set it up for you, free",
+  "You pay nothing until your builder takes its first real order",
+  "Your price never goes up while you stay", // a promise (decision item 5), approved 2026-11-28
+  "Cancel anytime. No contract.", // a promise (decision item 6), approved 2026-11-28
+  "A direct line to our founder, and a say in what we build next",
+  "The Founding Shop title",
+];
+
+const STORES: [string, string][] = [
+  ["Medusa stores", "Ready today. That is how printpire.com runs."],
+  ["Shopify", "Our app is in testing. Ask to be one of the first shops on it."],
+  ["Something else", "Tell us what your store runs on, and we will tell you if we can connect it."],
 ];
 
 export default function Home() {
   return (
     <main id="main-content" className="bg-off-white text-navy text-[17px] leading-[1.55]">
-      {/* HERO */}
+      {/* 1. HEADER: the offer, the controlling idea, both buttons */}
       <section id="top" aria-labelledby="hero-h" className="overflow-hidden bg-navy pt-[76px] text-pearl">
         <div className={`${WRAP} grid items-end gap-x-14 gap-y-12 pt-16 lg:grid-cols-[1fr_1.05fr] lg:pt-24`}>
           <div className="min-w-0 pb-4 lg:pb-24">
+            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-gold">For DTF transfer shops</p>
             <h1
               id="hero-h"
-              className="text-[clamp(42px,5.2vw,66px)] font-bold leading-[1.03] tracking-[-0.025em] text-white text-balance"
+              className="mt-4 text-[clamp(42px,5.2vw,66px)] font-bold leading-[1.03] tracking-[-0.025em] text-white text-balance"
             >
-              We build software that runs real businesses.
+              Your customers build the gang sheet. You print it.
             </h1>
-            <p className="mt-5 text-[22px] font-medium text-gold">We run our own on it first.</p>
-            <p className="mt-4 max-w-[540px] text-lg leading-relaxed text-[#B9C0CC]">
-              We make our own products, starting with the DTF builder for print shops. We also design and build
-              websites for businesses of any kind.
+            <p className="mt-5 max-w-[540px] text-lg leading-relaxed text-[#B9C0CC]">
+              A gang sheet builder on your own website. Customers upload their art, lay it out and pay. You get a
+              print-ready file.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products/dtf-builder" className={BTN_GOLD}>
-                See the DTF builder
-              </Link>
-              <Link href="/websites" className={BTN_GHOST_DARK}>
-                Get a website
-              </Link>
+              <a href={FOUNDING_MAILTO} className={BTN_GOLD}>
+                {FOUNDING_LABEL}
+              </a>
+              <a href={PRINTPIRE_DTF_URL} className={BTN_GHOST_DARK}>
+                See it working on printpire.com
+              </a>
             </div>
-            <p className="mt-4 text-sm text-[#A7AFBD]">The DTF builder has a free plan. No card to start.</p>
+            <p className="mt-5 text-[15px] font-semibold text-pearl">
+              10 founding spots. We set it up for you, free.
+            </p>
           </div>
 
-          {/* Two real things we made: a website we built, and the product in use. */}
+          {/* Images of success: a real store's DTF page, with the builder over it. */}
           <div className="relative min-w-0">
             <BrowserFrame
-              src="/images/home/work-printpire.jpg"
-              alt="printpire.com, the website we built for our own print shop"
+              src="/images/home/store-printpire-dtf.jpg"
+              alt="Printpire's DTF transfers page, a real store that sells gang sheets with the DTF builder"
               width={1440}
-              height={720}
-              address="printpire.com"
+              height={704}
+              address="printpire.com/custom-dtf"
               priority
               className="lg:mr-16"
             />
-            {/* Overlap was -mt-16 / sm:-mt-24 / lg:-mt-32 while the Printpire shot was 1440x900. Cropping it to
-                1440x720 (logo row removed) made that frame shorter, so the same overlap covered Printpire's
-                headline. Smaller overlap keeps the same part of the Printpire page in view. */}
             <figure className="relative -mt-6 ml-auto w-[78%] sm:-mt-12 lg:-mt-16">
               <BrowserFrame
                 src="/images/home/builder-add-image.jpg"
@@ -113,177 +147,194 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PROOF STRIP */}
-      <section aria-label="How we work" className="border-b border-[#E5E2DA] bg-white">
-        <div className={`${WRAP} flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 py-5 text-center`}>
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7A6420"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M3 21h18" />
-            <path d="M5 21V8l7-5 7 5v13" />
-            <path d="M9 21v-6h6v6" />
-          </svg>
-          <p className="text-base text-[#3D4655]">
-            We operate what we build. <strong className="text-navy">Printpire</strong>, our print shop, runs on our
-            own software and website every day.
-          </p>
-        </div>
-      </section>
-
-      {/* WHAT WE MAKE */}
-      <section id="products" aria-labelledby="products-h" className={`${WRAP} scroll-mt-24 pt-24 pb-10`}>
-        <Eyebrow>What we make</Eyebrow>
-        <h2 id="products-h" className={`${H2} max-w-[720px]`}>
-          Software, apps and websites.
+      {/* 2. STAKES */}
+      <section aria-labelledby="stakes-h" className={`${WRAP} pt-20 pb-6`}>
+        <h2 id="stakes-h" className={`${H2} max-w-[760px]`}>
+          Still laying out sheets by hand?
         </h2>
-        <p className={`mt-3.5 max-w-[620px] ${MUTED}`}>
-          What is live today, and what runs our own shop while we get it ready for yours.
-        </p>
-        <div className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
-          {OFFERS.map((o) => (
-            <div key={o.slug} className={`${CARD} flex flex-col gap-3 p-[26px]`}>
-              <Pill tone={o.tone}>{o.status}</Pill>
-              <h3 className="mt-1 text-[21px] font-bold leading-tight">{o.name}</h3>
-              <p className={`text-base ${MUTED}`}>{o.body}</p>
-              <SmartLink href={o.href} className={`mt-auto inline-flex items-center gap-1.5 pt-2 ${TEXT_LINK}`}>
-                {o.cta}
-                {o.external ? <ExternalIcon /> : null}
-              </SmartLink>
-            </div>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          {STAKES.map((s) => (
+            <li key={s} className={`${CARD} p-6 text-[17px] text-[#3D4655]`}>
+              {s}
+            </li>
           ))}
+        </ul>
+      </section>
+
+      {/* 3. VALUE */}
+      <section id="products" aria-labelledby="value-h" className={`${WRAP} scroll-mt-24 pt-16 pb-10`}>
+        <Eyebrow>With the DTF builder</Eyebrow>
+        <h2 id="value-h" className={`${H2} max-w-[760px]`}>
+          Orders show up ready to print.
+        </h2>
+        <ul className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+          {VALUE.map(([title, body]) => (
+            <li key={title} className="min-w-0 border-t-2 border-gold pt-4">
+              <h3 className="text-[19px] font-bold leading-snug">{title}</h3>
+              <p className={`mt-2 text-base ${MUTED}`}>{body}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10">
+          <a href={FOUNDING_MAILTO} className={BTN_GOLD}>
+            {FOUNDING_LABEL}
+          </a>
         </div>
       </section>
 
-      {/* DTF BUILDER TEASER (id kept so old /#dtf links land here) */}
+      {/* 4. GUIDE: empathy + competency */}
       <section
-        id="dtf"
-        aria-labelledby="dtf-h"
-        className={`${WRAP} scroll-mt-24 grid items-center gap-x-16 gap-y-10 pt-16 pb-14 lg:grid-cols-2`}
+        aria-labelledby="guide-h"
+        className={`${WRAP} grid items-center gap-x-16 gap-y-10 pt-16 pb-14 lg:grid-cols-2`}
       >
         <div className="min-w-0">
-          <Eyebrow>First product · DTF builder</Eyebrow>
-          <h2 id="dtf-h" className={H2_SM}>
-            Your customers build the gang sheet. You print it.
+          <Eyebrow>Why us</Eyebrow>
+          <h2 id="guide-h" className={H2_SM}>
+            We run a print shop too.
           </h2>
           <p className={`mt-4 ${MUTED}`}>
-            A gang sheet builder that opens on your own store. It is built and tested in a working print shop, on
-            real orders.
+            We built the builder for Printpire, our own shop, because we needed it. It runs there under
+            Printpire&rsquo;s name and colors, the way it will run under yours.
           </p>
           <CheckList
             items={[
-              "Customers upload, fix and arrange their art while the price updates",
-              "Every order comes with a 300 DPI print file at the exact sheet size",
-              "A free plan with a small fee per order. No card to start",
+              "Live on printpire.com since June 2026",
+              "Your brand, not ours",
+              "We never contact your customers",
             ]}
           />
-          <Link href="/products/dtf-builder" className={`mt-7 inline-block ${TEXT_LINK} underline`}>
-            See the DTF builder
-          </Link>
         </div>
         <div className="min-w-0">
+          {/* What the shop sees: an order with its print file ready. */}
           <BrowserFrame
             src="/images/home/builder-order-print-file.jpg"
             alt="An order page in the dashboard with the print file, its versions and the customer editing lock"
             width={976}
             height={703}
-            address="Dashboard · Order"
+            address="Your dashboard · Order"
           />
         </div>
       </section>
 
-      {/* WEBSITES TEASER (id kept so old /#websites links land here) */}
-      <section id="websites" aria-labelledby="web-h" className={`${WRAP} scroll-mt-24 py-14`}>
-        <div className="border-t border-[#E5E2DA] pt-16">
-          <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-[1.2fr_1fr]">
-            <div className="min-w-0">
-              <Eyebrow>Websites</Eyebrow>
-              <h2 id="web-h" className={H2_SM}>
-                We build websites for businesses.
-              </h2>
-            </div>
-            <p className={`min-w-0 ${MUTED}`}>
-              Any kind of business, anywhere. We plan it with you over a phone or video call, design it, build it
-              and look after it once it is live. This site is one we built, and so are these.
-            </p>
-          </div>
-          <WorkShowcase className="mt-10" />
-          <Link href="/websites" className={`mt-8 inline-block ${TEXT_LINK} underline`}>
-            See website packages and prices
-          </Link>
-        </div>
-      </section>
-
-      {/* SHIPPED LATELY */}
-      <section aria-labelledby="new-h" className={`${WRAP} py-14`}>
-        <div className={`${CARD} flex flex-wrap gap-x-16 gap-y-8 rounded-3xl p-[clamp(28px,4vw,48px)]`}>
-          <div className="min-w-0 flex-[1_1_280px]">
-            <Eyebrow>Changelog</Eyebrow>
-            <h2 id="new-h" className={H2_XS}>
-              What we shipped lately
-            </h2>
-            <p className={`mt-3.5 ${MUTED}`}>Recent changes to the DTF builder.</p>
-          </div>
-          <ol className="flex min-w-0 flex-[2_1_460px] flex-col">
-            {SHIPPED.map(([date, text], i) => (
-              <li
-                key={date}
-                className={`flex gap-5 py-3.5 ${i < SHIPPED.length - 1 ? "border-b border-[#EEEBE4]" : ""}`}
-              >
-                <span className="w-[72px] shrink-0 text-[15px] font-bold text-[#7A6420] tabular-nums">{date}</span>
-                <span className="min-w-0">{text}</span>
+      {/* 5. PLAN */}
+      <section aria-labelledby="plan-h" className={`${WRAP} py-14`}>
+        <div className={`${CARD} rounded-3xl p-[clamp(28px,4vw,48px)]`}>
+          <Eyebrow>How it works</Eyebrow>
+          <h2 id="plan-h" className={H2_XS}>
+            The founding setup, in three steps.
+          </h2>
+          <ol className="mt-8 grid gap-6 md:grid-cols-3">
+            {PLAN.map(([title, body], i) => (
+              <li key={title} className="min-w-0">
+                <span className="text-[15px] font-bold text-[#7A6420] tabular-nums">{i + 1}</span>
+                <h3 className="mt-1 text-[19px] font-bold leading-snug">{title}</h3>
+                <p className={`mt-2 text-base ${MUTED}`}>{body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* ABOUT */}
-      <section id="about" aria-labelledby="about-h" className={`${WRAP} scroll-mt-24 pt-14 pb-24`}>
-        <div className="flex flex-wrap gap-x-16 gap-y-6 border-t border-[#E5E2DA] pt-14">
-          <h2
-            id="about-h"
-            className="flex-[1_1_300px] text-[clamp(28px,3vw,40px)] font-bold leading-[1.12] tracking-[-0.015em] text-balance"
-          >
-            We operate what we build.
-          </h2>
-          <div className="flex min-w-0 flex-[2_1_460px] flex-col gap-3.5 text-[#3D4655]">
-            <p>
-              Paxvio is a software company. It started inside Printpire, our custom print shop, where we built the
-              tools we could not find. Every product on this page runs on our own work first.
+      {/* 6. THE OFFER (stands in for the explanatory paragraph) */}
+      <section id="dtf" aria-labelledby="offer-h" className={`${WRAP} scroll-mt-24 py-14`}>
+        <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr]">
+          <div className="min-w-0 rounded-3xl bg-navy p-[clamp(28px,4vw,48px)] text-pearl">
+            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-gold">Founding shop offer</p>
+            <h2 id="offer-h" className={`${H2_XS} text-white`}>
+              10 spots. Full setup, done for you.
+            </h2>
+            <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
+              <span className="text-[44px] font-bold leading-none text-white tabular-nums">$129</span>
+              <span className="text-[#B9C0CC]">every 30 days</span>
             </p>
-            <p>Pax means peace and trust. Vio means the way forward. We only ship what we would use ourselves.</p>
-            <p className="text-[15px]">
-              Partners and investors: write to <strong className="text-navy">{EMAIL}</strong>.
+            <p className="mt-2 text-[15px] text-[#B9C0CC]">
+              The Growth plan: 1,800 sq ft of gang sheets included, then 2% per order.
+            </p>
+            <CheckList items={OFFER} onDark />
+            <div className="mt-8">
+              <a href={FOUNDING_MAILTO} className={BTN_GOLD}>
+                {FOUNDING_LABEL}
+              </a>
+            </div>
+          </div>
+
+          <div className="min-w-0 self-center">
+            <h3 className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#7A6420]">
+              Which stores it works on
+            </h3>
+            <dl className="mt-4 flex flex-col">
+              {STORES.map(([name, body]) => (
+                <div key={name} className="border-b border-[#E5E2DA] py-4 first:pt-0">
+                  <dt className="text-[17px] font-bold">{name}</dt>
+                  <dd className={`mt-1 text-base ${MUTED}`}>{body}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/products/dtf-builder" className={`mt-6 inline-block ${TEXT_LINK} underline`}>
+              See every feature and plan
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. TRY IT (the lead generator: the transitional ask) */}
+      <section aria-labelledby="try-h" className={`${WRAP} py-14`}>
+        <div className={`${CARD} flex flex-wrap items-center justify-between gap-x-12 gap-y-6 rounded-3xl p-[clamp(28px,4vw,48px)]`}>
+          <div className="min-w-0 flex-[1_1_420px]">
+            <h2 id="try-h" className={`${H2_XS} mt-0`}>
+              Try it the way your customers would.
+            </h2>
+            <p className={`mt-3 ${MUTED}`}>
+              Open the builder on printpire.com, add a picture and watch it build the sheet.
+            </p>
+          </div>
+          <a href={PRINTPIRE_DTF_URL} className={BTN_GHOST_LIGHT}>
+            See it working on printpire.com
+          </a>
+        </div>
+      </section>
+
+      {/* 8. JUNK DRAWER: other offers and About, kept short and out of the way */}
+      <section id="about" aria-labelledby="about-h" className={`${WRAP} scroll-mt-24 pt-10 pb-20`}>
+        <div className="grid gap-x-16 gap-y-6 border-t border-[#E5E2DA] pt-10 text-[15px] text-[#3D4655] md:grid-cols-2">
+          <div id="websites" className="min-w-0 scroll-mt-24">
+            <h2 className="text-[17px] font-bold text-navy">Not a DTF shop?</h2>
+            <p className="mt-1.5">
+              We also build websites for any kind of business.{" "}
+              <Link href="/websites" className={`${TEXT_LINK} underline`}>
+                See website packages
+              </Link>
+            </p>
+          </div>
+          <div className="min-w-0">
+            <h2 id="about-h" className="text-[17px] font-bold text-navy">
+              About Paxvio
+            </h2>
+            <p className="mt-1.5">
+              Paxvio makes software and websites. It started inside Printpire, our custom print shop. Partners and
+              investors: <strong className="text-navy">{EMAIL}</strong>
             </p>
           </div>
         </div>
       </section>
 
-      {/* CONTACT */}
+      {/* CLOSING: the controlling idea and the button, one last time */}
       <ClosingCta
         id="contact"
-        title="Start with the DTF builder, or tell us what you need."
+        title="Your customers build the gang sheet. You print it."
         body={
           <>
-            The free plan needs no card. For a monthly plan, a website or anything else, email{" "}
+            10 founding spots. We set it up for you, free. Email{" "}
             <strong className="text-white">{EMAIL}</strong>.
           </>
         }
         actions={
           <>
-            <a href={SIGNUP_URL} className={BTN_GOLD}>
-              Start free
+            <a href={FOUNDING_MAILTO} className={BTN_GOLD}>
+              {FOUNDING_LABEL}
             </a>
-            <a href={MAILTO} className={BTN_GHOST_DARK}>
-              Email us
+            <a href={PRINTPIRE_DTF_URL} className={BTN_GHOST_DARK}>
+              See it working on printpire.com
             </a>
           </>
         }
